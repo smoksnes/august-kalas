@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Button from '@mui/material/Button';
+import Paper from '@mui/material/Paper';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
@@ -28,19 +29,22 @@ function App() {
   return (
     <Container maxWidth="md">
       <Box sx={{ mt: 6 }}>
-        <Typography variant="h4" component="h1" gutterBottom align="center">
+        <Typography variant="h2" component="h1" gutterBottom align="center" sx={{ fontWeight: 'bold', color: 'black',  textAlign: 'center' }}>
           Ange koderna
         </Typography>
         <Box sx={{ display: 'flex', justifyContent: 'center' }}>
           <Box sx={{ width: '100%', maxWidth: 600 }}>
             {teams.map((team, teamIdx) => (
-              <Box key={team} sx={{ mb: 4, p: 2, border: '1px solid #eee', borderRadius: 2, background: '#fafafa' }}>
+              <Paper key={team} elevation={3} sx={{ mb: 4, p: 2, borderRadius: 2 }}>
                 <Typography variant="h6" align="center" sx={{ mb: 2, fontWeight: 'bold', color: 'black' }}>{team}</Typography>
                 {values.slice(teamIdx * 4, teamIdx * 4 + 4).map((value, idx) => {
                   const globalIdx = teamIdx * 4 + idx;
                   const isCorrect = value === correctNumbers[globalIdx];
                   return (
                     <Box key={globalIdx} sx={{ display: 'flex', alignItems: 'center', mb: 2, justifyContent: 'center' }}>
+                      <Box sx={{ mr: 2, minWidth: 24, textAlign: 'right' }}>
+                        <Typography variant="body1" sx={{ fontWeight: 'bold', color: 'black' }}>Gåta {idx + 1}</Typography>
+                      </Box>
                       <Box sx={{ minWidth: 100 }}>
                         <input
                           type="text"
@@ -65,7 +69,7 @@ function App() {
                     </Box>
                   );
                 })}
-              </Box>
+              </Paper>
             ))}
           </Box>
         </Box>
