@@ -14,10 +14,7 @@ function App() {
   const [values, setValues] = useState<string[]>(initialValues);
   // Example names for each field
   const names = [
-    ['Alice', 'Bob'], ['Carol', 'Dave'], ['Eve', 'Frank'], ['Grace', 'Heidi'],
-    ['Ivan', 'Judy'], ['Mallory', 'Niaj'], ['Olivia', 'Peggy'], ['Rupert', 'Sybil'],
-    ['Trent', 'Uma'], ['Victor', 'Wendy'], ['Xander', 'Yara'], ['Zane', 'Amy'],
-    ['Ben', 'Cathy'], ['Dan', 'Ella'], ['Finn', 'Gina'], ['Hank', 'Ivy']
+    ['August', 'Illidan'], ['Astrid', 'Efter'], ['Eve', 'Frank'], ['Grace', 'Heidi']
   ];
   // The correct number for each input
   const correctNumbers = [
@@ -54,7 +51,8 @@ function App() {
                         borderRadius: 4,
                         border: `2px solid ${value.length === 0 ? '#ccc' : isCorrect ? 'green' : 'red'}`,
                         background: isCorrect ? '#e8f5e9' : value.length === 0 ? '#fff' : '#ffebee',
-                        textAlign: 'center'
+                        textAlign: 'center',
+                        color: 'black'
                       }}
                       inputMode="numeric"
                       pattern="\\d*"
