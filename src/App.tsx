@@ -12,10 +12,8 @@ function App() {
   // 16 fields, each with a couple of names
   const initialValues = Array(16).fill('');
   const [values, setValues] = useState<string[]>(initialValues);
-  // Example names for each field
-  const names = [
-    ['August', 'Illidan'], ['Astrid', 'Efter'], ['Eve', 'Frank'], ['Grace', 'Heidi']
-  ];
+  // Team names
+  const teams = ['August, Illidan', 'Astrid, Efter', 'Eve, Frank', 'Grace, Heidi'];
   // The correct number for each input
   const correctNumbers = [
     '123', '456', '789', '101', '202', '303', '404', '505',
@@ -34,40 +32,41 @@ function App() {
           Ange koderna
         </Typography>
         <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 2, width: '100%', maxWidth: 500 }}>
-            {values.map((value, idx) => {
-              const isCorrect = value === correctNumbers[idx];
-              return (
-                <Box key={idx} sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                  <Box sx={{ minWidth: 100 }}>
-                    <input
-                      type="text"
-                      value={value}
-                      onChange={handleChange(idx)}
-                      style={{
-                        fontSize: 18,
-                        padding: '8px',
-                        width: '80px',
-                        borderRadius: 4,
-                        border: `2px solid ${value.length === 0 ? '#ccc' : isCorrect ? 'green' : 'red'}`,
-                        background: isCorrect ? '#e8f5e9' : value.length === 0 ? '#fff' : '#ffebee',
-                        textAlign: 'center',
-                        color: 'black'
-                      }}
-                      inputMode="numeric"
-                      pattern="\\d*"
-                      maxLength={8}
-                      aria-label={`Digits for ${names[idx].join(' & ')}`}
-                    />
-                  </Box>
-                  <Box sx={{ ml: 2 }}>
-                    <Typography variant="body1">
-                      {names[idx][0]} & {names[idx][1]}
-                    </Typography>
-                  </Box>
-                </Box>
-              );
-            })}
+          <Box sx={{ width: '100%', maxWidth: 600 }}>
+            {teams.map((team, teamIdx) => (
+              <Box key={team} sx={{ mb: 4, p: 2, border: '1px solid #eee', borderRadius: 2, background: '#fafafa' }}>
+                <Typography variant="h6" align="center" sx={{ mb: 2, fontWeight: 'bold', color: 'black' }}>{team}</Typography>
+                {values.slice(teamIdx * 4, teamIdx * 4 + 4).map((value, idx) => {
+                  const globalIdx = teamIdx * 4 + idx;
+                  const isCorrect = value === correctNumbers[globalIdx];
+                  return (
+                    <Box key={globalIdx} sx={{ display: 'flex', alignItems: 'center', mb: 2, justifyContent: 'center' }}>
+                      <Box sx={{ minWidth: 100 }}>
+                        <input
+                          type="text"
+                          value={value}
+                          onChange={handleChange(globalIdx)}
+                          style={{
+                            fontSize: 18,
+                            padding: '8px',
+                            width: '80px',
+                            borderRadius: 4,
+                            border: `2px solid ${value.length === 0 ? '#ccc' : isCorrect ? 'green' : 'red'}`,
+                            background: isCorrect ? '#e8f5e9' : value.length === 0 ? '#fff' : '#ffebee',
+                            textAlign: 'center',
+                            color: 'black'
+                          }}
+                          inputMode="numeric"
+                          pattern="\\d*"
+                          maxLength={8}
+                          aria-label={`Digits for ${team}`}
+                        />
+                      </Box>
+                    </Box>
+                  );
+                })}
+              </Box>
+            ))}
           </Box>
         </Box>
       </Box>
