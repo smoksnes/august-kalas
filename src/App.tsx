@@ -9,23 +9,51 @@ import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
 
 function App() {
-  const [count, setCount] = useState(0);
+  // 16 fields, each with a couple of names
+  const initialValues = Array(16).fill('');
+  const [values, setValues] = useState<string[]>(initialValues);
+  // Example names for each field
+  const names = [
+    ['Alice', 'Bob'], ['Carol', 'Dave'], ['Eve', 'Frank'], ['Grace', 'Heidi'],
+    ['Ivan', 'Judy'], ['Mallory', 'Niaj'], ['Olivia', 'Peggy'], ['Rupert', 'Sybil'],
+    ['Trent', 'Uma'], ['Victor', 'Wendy'], ['Xander', 'Yara'], ['Zane', 'Amy'],
+    ['Ben', 'Cathy'], ['Dan', 'Ella'], ['Finn', 'Gina'], ['Hank', 'Ivy']
+  ];
+  // Handle digit-only input
+  const handleChange = (idx: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value.replace(/\D/g, '');
+    setValues(values => values.map((v, i) => i === idx ? val : v));
+  };
 
   return (
-    <Container maxWidth="sm">
-      <Box sx={{ textAlign: 'center', mt: 8 }}>
-        <Typography variant="h3" component="h1" gutterBottom>
-          React + TypeScript + Material UI
+    <Container maxWidth="md">
+      <Box sx={{ mt: 6 }}>
+        <Typography variant="h4" component="h1" gutterBottom align="center">
+          Ange koderna
         </Typography>
-        <Typography variant="body1" gutterBottom>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </Typography>
-        <Button variant="contained" color="primary" onClick={() => setCount(count + 1)}>
-          Count is {count}
-        </Button>
-        <Typography variant="caption" display="block" sx={{ mt: 2 }}>
-          Powered by Vite
-        </Typography>
+        <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 2 }}>
+          {values.map((value, idx) => (
+            <Box key={idx} sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+              <Box sx={{ minWidth: 100 }}>
+                <input
+                  type="text"
+                  value={value}
+                  onChange={handleChange(idx)}
+                  style={{ fontSize: 18, padding: '8px', width: '80px', borderRadius: 4, border: '1px solid #ccc' }}
+                  inputMode="numeric"
+                  pattern="\\d*"
+                  maxLength={8}
+                  aria-label={`Digits for ${names[idx].join(' & ')}`}
+                />
+              </Box>
+              <Box sx={{ ml: 2 }}>
+                <Typography variant="body1">
+                  {names[idx][0]} & {names[idx][1]}
+                </Typography>
+              </Box>
+            </Box>
+          ))}
+        </Box>
       </Box>
     </Container>
   )
