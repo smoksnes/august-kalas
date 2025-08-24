@@ -67,11 +67,11 @@ function App() {
                           aria-label={`Digits for ${team}`}
                         />
                       </Box>
-                      {isCorrect && (
-                        <Box sx={{ ml: 2 }}>
+                      <Box sx={{ ml: 2, minWidth: 32, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        {isCorrect ? (
                           <CheckCircleIcon sx={{ color: 'green', fontSize: 28 }} />
-                        </Box>
-                      )}
+                        ) : null}
+                      </Box>
                     </Box>
                   );
                 })}
