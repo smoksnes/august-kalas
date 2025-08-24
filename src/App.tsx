@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Button from '@mui/material/Button';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import Paper from '@mui/material/Paper';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
@@ -43,7 +44,7 @@ function App() {
                   return (
                     <Box key={globalIdx} sx={{ display: 'flex', alignItems: 'center', mb: 2, justifyContent: 'center' }}>
                       <Box sx={{ mr: 2, minWidth: 24, textAlign: 'right' }}>
-                        <Typography variant="body1" sx={{ fontWeight: 'bold', color: 'black' }}>Gåta {idx + 1}</Typography>
+                        <Typography variant="body1" sx={{ fontWeight: 'bold', color: 'black' }}>{idx + 1}</Typography>
                       </Box>
                       <Box sx={{ minWidth: 100 }}>
                         <input
@@ -66,6 +67,11 @@ function App() {
                           aria-label={`Digits for ${team}`}
                         />
                       </Box>
+                      {isCorrect && (
+                        <Box sx={{ ml: 2 }}>
+                          <CheckCircleIcon sx={{ color: 'green', fontSize: 28 }} />
+                        </Box>
+                      )}
                     </Box>
                   );
                 })}
