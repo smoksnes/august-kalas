@@ -28,56 +28,54 @@ function App() {
   };
 
   return (
-    <Container maxWidth="md">
+    <Container maxWidth="lg">
       <Box sx={{ mt: 6 }}>
-        <Typography variant="h2" component="h1" gutterBottom align="center" sx={{ fontWeight: 'bold', color: 'black',  textAlign: 'center' }}>
+        <Typography variant="h2" component="h1" gutterBottom align="center" sx={{ fontWeight: 'bold', color: 'black', textAlign: 'center' }}>
           Ange koderna
         </Typography>
-        <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-          <Box sx={{ width: '100%', maxWidth: 600 }}>
-            {teams.map((team, teamIdx) => (
-              <Paper key={team} elevation={3} sx={{ mb: 4, p: 2, borderRadius: 2 }}>
-                <Typography variant="h6" align="center" sx={{ mb: 2, fontWeight: 'bold', color: 'black' }}>{team}</Typography>
-                {values.slice(teamIdx * 4, teamIdx * 4 + 4).map((value, idx) => {
-                  const globalIdx = teamIdx * 4 + idx;
-                  const isCorrect = value === correctNumbers[globalIdx];
-                  return (
-                    <Box key={globalIdx} sx={{ display: 'flex', alignItems: 'center', mb: 2, justifyContent: 'center' }}>
-                      <Box sx={{ mr: 2, minWidth: 24, textAlign: 'right' }}>
-                        <Typography variant="body1" sx={{ fontWeight: 'bold', color: 'black' }}>{idx + 1}</Typography>
-                      </Box>
-                      <Box sx={{ minWidth: 100 }}>
-                        <input
-                          type="text"
-                          value={value}
-                          onChange={handleChange(globalIdx)}
-                          style={{
-                            fontSize: 18,
-                            padding: '8px',
-                            width: '80px',
-                            borderRadius: 4,
-                            border: `2px solid ${value.length === 0 ? '#ccc' : isCorrect ? 'green' : 'red'}`,
-                            background: isCorrect ? '#e8f5e9' : value.length === 0 ? '#fff' : '#ffebee',
-                            textAlign: 'center',
-                            color: 'black'
-                          }}
-                          inputMode="numeric"
-                          pattern="\\d*"
-                          maxLength={8}
-                          aria-label={`Digits for ${team}`}
-                        />
-                      </Box>
-                      <Box sx={{ ml: 2, minWidth: 32, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        {isCorrect ? (
-                          <CheckCircleIcon sx={{ color: 'green', fontSize: 28 }} />
-                        ) : null}
-                      </Box>
+        <Box sx={{ display: 'flex', justifyContent: 'center', gap: 4 }}>
+          {teams.map((team, teamIdx) => (
+            <Paper key={team} elevation={3} sx={{ p: 2, borderRadius: 2, minWidth: 200, maxWidth: 250, flex: 1 }}>
+              <Typography variant="h6" align="center" sx={{ mb: 2, fontWeight: 'bold', color: 'black' }}>{team}</Typography>
+              {values.slice(teamIdx * 4, teamIdx * 4 + 4).map((value, idx) => {
+                const globalIdx = teamIdx * 4 + idx;
+                const isCorrect = value === correctNumbers[globalIdx];
+                return (
+                  <Box key={globalIdx} sx={{ display: 'flex', alignItems: 'center', mb: 2, justifyContent: 'center' }}>
+                    <Box sx={{ mr: 2, minWidth: 24, textAlign: 'right' }}>
+                      <Typography variant="body1" sx={{ fontWeight: 'bold', color: 'black' }}>Gåta {idx + 1}</Typography>
                     </Box>
-                  );
-                })}
-              </Paper>
-            ))}
-          </Box>
+                    <Box sx={{ minWidth: 100 }}>
+                      <input
+                        type="text"
+                        value={value}
+                        onChange={handleChange(globalIdx)}
+                        style={{
+                          fontSize: 18,
+                          padding: '8px',
+                          width: '80px',
+                          borderRadius: 4,
+                          border: `2px solid ${value.length === 0 ? '#ccc' : isCorrect ? 'green' : 'red'}`,
+                          background: isCorrect ? '#e8f5e9' : value.length === 0 ? '#fff' : '#ffebee',
+                          textAlign: 'center',
+                          color: 'black'
+                        }}
+                        inputMode="numeric"
+                        pattern="\\d*"
+                        maxLength={8}
+                        aria-label={`Digits for ${team}`}
+                      />
+                    </Box>
+                    <Box sx={{ ml: 2, minWidth: 32, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      {isCorrect ? (
+                        <CheckCircleIcon sx={{ color: 'green', fontSize: 28 }} />
+                      ) : null}
+                    </Box>
+                  </Box>
+                );
+              })}
+            </Paper>
+          ))}
         </Box>
       </Box>
     </Container>
