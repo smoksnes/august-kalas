@@ -25,7 +25,7 @@ function App() {
   // State to track if all codes are correct
   const allCorrect = values.every((v, i) => v === correctNumbers[i]);
   // Team names
-  const teams = ['Team Red', 'Team Blue', 'Team Green', 'Team Yellow'];
+  const teams = ['Lowe | Henry | Albin', 'Maja | Siri | Selma', 'August | Illidan', 'Viktoria | Ester | Astrid'];
   // Handle digit-only input
   const handleChange = (idx: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/\D/g, '');
@@ -37,13 +37,13 @@ function App() {
       <Container maxWidth="md" sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <Box sx={{ width: '100%', textAlign: 'center' }}>
           <img src={imageUrl} alt="Congratulations" style={{ maxWidth: '100%', borderRadius: 16 }} />
-          <Typography variant="h4" sx={{ mt: 2, fontWeight: 'bold', color: 'green' }}>Alla koder är rätt!</Typography>
+          <Typography variant="h4" sx={{ mt: 2, fontWeight: 'bold', color: 'green' }}>Ni har löst mysteriet! Snyggt jobbat! Ta er till skatten!</Typography>
         </Box>
       </Container>
     ) : (
       <Container maxWidth="lg">
         <Box sx={{ mt: 6 }}>
-          <Typography variant="h2" component="h1" gutterBottom align="center" sx={{ fontWeight: 'bold', color: 'black', textAlign: 'center' }}>
+          <Typography variant="h2" component="h1" gutterBottom align="center" sx={{ fontWeight: 'bold', color: 'white', textAlign: 'center' }}>
             Ange koderna
           </Typography>
           <Box sx={{ display: 'flex', justifyContent: 'center', gap: 4 }}>
