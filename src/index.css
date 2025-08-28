@@ -35,6 +35,8 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  background-image: linear-gradient(gray, green);
+
 }
 
 h1 {
