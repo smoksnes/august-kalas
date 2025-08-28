@@ -47,7 +47,15 @@ function App() {
           </Typography>
           <Box sx={{ display: 'flex', justifyContent: 'center', gap: 4 }}>
             {teams.map((team, teamIdx) => (
-              <Paper key={team} elevation={3} sx={{ p: 2, borderRadius: 2, minWidth: 200, maxWidth: 250, flex: 1 }}>
+              <Paper key={team} elevation={3} sx={{
+                p: 2,
+                borderRadius: 2,
+                minWidth: 200,
+                maxWidth: 250,
+                flex: 1,
+                background: 'linear-gradient(135deg, #a5d6a7 0%, #e8f5e9 60%, #ffffff 100%)',
+                boxShadow: '0 4px 20px 0 rgba(0,0,0,0.08)'
+              }}>
                 <Typography variant="h6" align="center" sx={{ mb: 2, fontWeight: 'bold', color: 'black' }}>{team}</Typography>
                 {values.slice(teamIdx * 4, teamIdx * 4 + 4).map((value, idx) => {
                   const globalIdx = teamIdx * 4 + idx;
