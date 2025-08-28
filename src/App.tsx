@@ -45,16 +45,27 @@ function App() {
           <Typography variant="h2" component="h1" gutterBottom align="center" sx={{ fontWeight: 'bold', color: 'white', textAlign: 'center' }}>
             Ange koderna
           </Typography>
-          <Box sx={{ display: 'flex', justifyContent: 'center', gap: 4 }}>
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: {
+                xs: '1fr',
+                sm: '1fr 1fr',
+                md: '1fr 1fr 1fr 1fr'
+              },
+              gap: 4,
+              justifyContent: 'center',
+              alignItems: 'stretch'
+            }}
+          >
             {teams.map((team, teamIdx) => (
               <Paper key={team} elevation={3} sx={{
                 p: 2,
                 borderRadius: 2,
-                minWidth: 200,
-                maxWidth: 250,
-                flex: 1,
+                width: 250,
                 background: 'linear-gradient(135deg, #a5d6a7 0%, #e8f5e9 60%, #ffffff 100%)',
-                boxShadow: '0 4px 20px 0 rgba(0,0,0,0.08)'
+                boxShadow: '0 4px 20px 0 rgba(0,0,0,0.08)',
+                mx: 'auto'
               }}>
                 <Typography variant="h6" align="center" sx={{ mb: 2, fontWeight: 'bold', color: 'black' }}>{team}</Typography>
                 {values.slice(teamIdx * 4, teamIdx * 4 + 4).map((value, idx) => {
