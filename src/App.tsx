@@ -16,6 +16,28 @@ function App() {
     '123', '456', '789', '101', '202', '303', '404', '505',
     '606', '707', '808', '909', '111', '222', '333', '444'
   ];
+  // Message for each number
+  const numberMessages: Record<string, string> = {
+    '123': 'Message for 123',
+    '456': 'Message for 456',
+    '789': 'Message for 789',
+    '101': 'Message for 101',
+    '202': 'Message for 202',
+    '303': 'Message for 303',
+    '404': 'Message for 404',
+    '505': 'Message for 505',
+    '606': 'Message for 606',
+    '707': 'Message for 707',
+    '808': 'Message for 808',
+    '909': 'Message for 909',
+    '111': 'Message for 111',
+    '222': 'Message for 222',
+    '333': 'Message for 333',
+    '444': 'Message for 444',
+  };
+  // Popup state
+  const [popupOpen, setPopupOpen] = useState(false);
+  const [popupMessage, setPopupMessage] = useState('');
   // Placeholder image URL
   const imageUrl = "https://mui.com/static/images/cards/contemplative-reptile.jpg";
   // 16 fields, each with a couple of names
@@ -25,93 +47,125 @@ function App() {
   const allCorrect = values.every((v, i) => v === correctNumbers[i]);
   // Team names
   const teams = ['Lowe | Henry | Albin', 'Maja | Siri | Selma', 'August | Illidan', 'Viktoria | Ester | Astrid'];
-  // Handle digit-only input
+  // Handle digit-only input and show popup if valid
   const handleChange = (idx: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/\D/g, '');
-    setValues(values => values.map((v, i) => i === idx ? val : v));
+    setValues(values => {
+      // If valid and matches correctNumbers, show popup
+      if (val === correctNumbers[idx] && val !== values[idx]) {
+        setPopupMessage(numberMessages[val] || '');
+        setPopupOpen(true);
+      }
+      return values.map((v, i) => i === idx ? val : v);
+    });
   };
 
   return (
-    allCorrect ? (
-      <Container maxWidth="md" sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Box sx={{ width: '100%', textAlign: 'center' }}>
-          <img src={imageUrl} alt="Congratulations" style={{ maxWidth: '100%', borderRadius: 16 }} />
-          <Typography variant="h4" sx={{ mt: 2, fontWeight: 'bold', color: 'green' }}>Ni har löst mysteriet! Snyggt jobbat! Ta er till skatten!</Typography>
+    <>
+      {/* Popup/modal */}
+      {popupOpen && (
+        <Box sx={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          background: 'rgba(0,0,0,0.4)',
+          zIndex: 9999,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}>
+          <Paper elevation={6} sx={{ p: 4, borderRadius: 3, minWidth: 300, textAlign: 'center' }}>
+            <Typography variant="h5" sx={{ mb: 2 }}>{popupMessage}</Typography>
+            <button
+              style={{ padding: '8px 24px', fontSize: 18, borderRadius: 6, background: '#1976d2', color: 'white', border: 'none', cursor: 'pointer' }}
+              onClick={() => setPopupOpen(false)}
+            >Stäng</button>
+          </Paper>
         </Box>
-      </Container>
-    ) : (
-      <Container maxWidth="lg">
-        <Box sx={{ mt: 6 }}>
-          <Typography variant="h2" component="h1" gutterBottom align="center" sx={{ fontWeight: 'bold', color: 'white', textAlign: 'center' }}>
-            Ange koderna
-          </Typography>
-          <Box
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: {
-                xs: '1fr',
-                sm: '1fr 1fr',
-                md: '1fr 1fr 1fr 1fr'
-              },
-              gap: 4,
-              justifyContent: 'center',
-              alignItems: 'stretch'
-            }}
-          >
-            {teams.map((team, teamIdx) => (
-              <Paper key={team} elevation={3} sx={{
-                p: 2,
-                borderRadius: 2,
-                width: 250,
-                background: 'linear-gradient(135deg, #a5d6a7 0%, #e8f5e9 60%, #ffffff 100%)',
-                boxShadow: '0 4px 20px 0 rgba(0,0,0,0.08)',
-                mx: 'auto'
-              }}>
-                <Typography variant="h6" align="center" sx={{ mb: 2, fontWeight: 'bold', color: 'black' }}>{team}</Typography>
-                {values.slice(teamIdx * 4, teamIdx * 4 + 4).map((value, idx) => {
-                  const globalIdx = teamIdx * 4 + idx;
-                  const isCorrect = value === correctNumbers[globalIdx];
-                  return (
-                    <Box key={globalIdx} sx={{ display: 'flex', alignItems: 'center', mb: 2, justifyContent: 'center' }}>
-                      <Box sx={{ mr: 2, minWidth: 24, textAlign: 'right' }}>
-                        <Typography variant="body1" sx={{ fontWeight: 'bold', color: 'black' }}>{idx + 1}</Typography>
-                      </Box>
-                      <Box sx={{ minWidth: 100 }}>
-                        <input
-                          type="text"
-                          value={value}
-                          onChange={handleChange(globalIdx)}
-                          style={{
-                            fontSize: 18,
-                            padding: '8px',
-                            width: '80px',
-                            borderRadius: 4,
-                            border: `2px solid ${value.length === 0 ? '#ccc' : isCorrect ? 'green' : 'red'}`,
-                            background: isCorrect ? '#e8f5e9' : value.length === 0 ? '#fff' : '#ffebee',
-                            textAlign: 'center',
-                            color: 'black'
-                          }}
-                          inputMode="numeric"
-                          pattern="\\d*"
-                          maxLength={8}
-                          aria-label={`Digits for ${team}`}
-                        />
-                      </Box>
-                      <Box sx={{ ml: 2, minWidth: 32, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        {isCorrect ? (
-                          <CheckCircleIcon sx={{ color: 'green', fontSize: 28 }} />
-                        ) : null}
-                      </Box>
-                    </Box>
-                  );
-                })}
-              </Paper>
-            ))}
+      )}
+      {allCorrect ? (
+        <Container maxWidth="md" sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Box sx={{ width: '100%', textAlign: 'center' }}>
+            <img src={imageUrl} alt="Congratulations" style={{ maxWidth: '100%', borderRadius: 16 }} />
+            <Typography variant="h4" sx={{ mt: 2, fontWeight: 'bold', color: 'green' }}>Ni har löst mysteriet! Snyggt jobbat! Ta er till skatten!</Typography>
           </Box>
-        </Box>
-      </Container>
-    )
-  )
+        </Container>
+      ) : (
+        <Container maxWidth="lg">
+          <Box sx={{ mt: 6 }}>
+            <Typography variant="h2" component="h1" gutterBottom align="center" sx={{ fontWeight: 'bold', color: 'white', textAlign: 'center' }}>
+              Ange koderna
+            </Typography>
+            <Box
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: {
+                  xs: '1fr',
+                  sm: '1fr 1fr',
+                  md: '1fr 1fr 1fr 1fr'
+                },
+                gap: 4,
+                justifyContent: 'center',
+                alignItems: 'stretch'
+              }}
+            >
+              {teams.map((team, teamIdx) => (
+                <Paper key={team} elevation={3} sx={{
+                  p: 2,
+                  borderRadius: 2,
+                  width: 250,
+                  background: 'linear-gradient(135deg, #a5d6a7 0%, #e8f5e9 60%, #ffffff 100%)',
+                  boxShadow: '0 4px 20px 0 rgba(0,0,0,0.08)',
+                  mx: 'auto'
+                }}>
+                  <Typography variant="h6" align="center" sx={{ mb: 2, fontWeight: 'bold', color: 'black' }}>{team}</Typography>
+                  {values.slice(teamIdx * 4, teamIdx * 4 + 4).map((value, idx) => {
+                    const globalIdx = teamIdx * 4 + idx;
+                    const isCorrect = value === correctNumbers[globalIdx];
+                    return (
+                      <Box key={globalIdx} sx={{ display: 'flex', alignItems: 'center', mb: 2, justifyContent: 'center' }}>
+                        <Box sx={{ mr: 2, minWidth: 24, textAlign: 'right' }}>
+                          <Typography variant="body1" sx={{ fontWeight: 'bold', color: 'black' }}>{idx + 1}</Typography>
+                        </Box>
+                        <Box sx={{ minWidth: 100 }}>
+                          <input
+                            type="text"
+                            value={value}
+                            onChange={handleChange(globalIdx)}
+                            style={{
+                              fontSize: 18,
+                              padding: '8px',
+                              width: '80px',
+                              borderRadius: 4,
+                              border: `2px solid ${value.length === 0 ? '#ccc' : isCorrect ? 'green' : 'red'}`,
+                              background: isCorrect ? '#e8f5e9' : value.length === 0 ? '#fff' : '#ffebee',
+                              textAlign: 'center',
+                              color: 'black'
+                            }}
+                            inputMode="numeric"
+                            pattern="\\d*"
+                            maxLength={8}
+                            aria-label={`Digits for ${team}`}
+                          />
+                        </Box>
+                        <Box sx={{ ml: 2, minWidth: 32, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          {isCorrect ? (
+                            <CheckCircleIcon sx={{ color: 'green', fontSize: 28 }} />
+                          ) : null}
+                        </Box>
+                      </Box>
+                    );
+                  })}
+                </Paper>
+              ))}
+            </Box>
+          </Box>
+        </Container>
+      )}
+    </>
+  );
 }
 
 export default App
