@@ -13,27 +13,27 @@ function App() {
   // ...existing code...
   // The correct number for each input
   const correctNumbers = [
-    '123', '456', '789', '101', '202', '303', '404', '505',
-    '606', '707', '808', '909', '111', '222', '333', '444'
+    '25', '79', '155', '114', '180', '107', '131', '204',
+    '82', '54', '64', '144', '190', '141', '90', '36'
   ];
   // Message for each number
   const numberMessages: Record<string, string> = {
-    '123': 'Message for 123',
-    '456': 'Message for 456',
-    '789': 'Message for 789',
-    '101': 'Message for 101',
-    '202': 'Message for 202',
-    '303': 'Message for 303',
-    '404': 'Message for 404',
-    '505': 'Message for 505',
-    '606': 'Message for 606',
-    '707': 'Message for 707',
-    '808': 'Message for 808',
-    '909': 'Message for 909',
-    '111': 'Message for 111',
-    '222': 'Message for 222',
-    '333': 'Message for 333',
-    '444': 'Message for 444',
+    '25': 'Message for 25',
+    '79': 'Message for 79',
+    '155': 'Message for 155',
+    '114': 'Message for 114',
+    '180': 'Message for 180',
+    '107': 'Message for 107',
+    '131': 'Message for 131',
+    '204': 'Message for 204',
+    '82': 'Message for 82',
+    '54': 'Message for 54',
+    '64': 'Message for 64',
+    '144': 'Message for 144',
+    '190': 'Message for 190',
+    '141': 'Message for 141',
+    '90': 'Message for 90',
+    '36': 'Message for 36',
   };
   // Popup state
   const [popupOpen, setPopupOpen] = useState(false);
@@ -46,7 +46,7 @@ function App() {
   // State to track if all codes are correct
   const allCorrect = values.every((v, i) => v === correctNumbers[i]);
   // Team names
-  const teams = ['Lowe | Henry | Albin', 'Maja | Siri | Selma', 'August | Illidan', 'Viktoria | Ester | Astrid'];
+  const teams = ['August | Illidan', 'Lowe | Henry | Albin', 'Maja | Siri | Selma', 'Viktoria | Ester | Astrid'];
   // Handle digit-only input and show popup if valid
   const handleChange = (idx: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/\D/g, '');
