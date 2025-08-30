@@ -13,27 +13,29 @@ function App() {
   // ...existing code...
   // The correct number for each input
   const correctNumbers = [
-    '25', '79', '155', '114', '180', '107', '131', '204',
-    '82', '54', '64', '144', '190', '141', '90', '36'
+    '79', '155', '114', '180', 
+    '107', '131', '204', '82',
+    '54', '64', '144', '190', 
+    '141', '90', '36', '51'
   ];
   // Message for each number
   const numberMessages: Record<string, string> = {
-    '25': 'Message for 25',
-    '79': 'Message for 79',
-    '155': 'Message for 155',
-    '114': 'Message for 114',
-    '180': 'Message for 180',
-    '107': 'Message for 107',
-    '131': 'Message for 131',
-    '204': 'Message for 204',
-    '82': 'Message for 82',
-    '54': 'Message for 54',
-    '64': 'Message for 64',
-    '144': 'Message for 144',
-    '190': 'Message for 190',
-    '141': 'Message for 141',
-    '90': 'Message for 90',
-    '36': 'Message for 36',
+    '79': 'Bra jobbat! Nästa ledtråd är vid Astrids bokhylla.',
+    '155': 'Snyggt gjort! Nästa ledtråd är vid kaffebryggaren.',
+    '114': 'Wow! Nästa ledtråd är vid badkaret.',
+    '180': 'Fantastiskt! Ni har klarat alla gåtorna! Lek, hjälp eller vänta på era kompisar.',
+    '107': 'Bra jobbat! Nästa ledtråd är vid skohyllan.',
+    '131': 'Snyggt gjort! Nästa ledtråd är vid torktumlaren.',
+    '204': 'Wow! Nästa ledtråd är vid en stol i växthuset.',
+    '82': 'Fantastiskt!  Ni har klarat alla gåtorna! Lek, hjälp eller vänta på era kompisar.',
+    '54': 'Bra jobbat! Nästa ledtråd är vid tvättmaskinen.',
+    '64': 'Snyggt gjort! Nästa ledtråd är vid pianot.',
+    '144': 'Wow! Nästa ledtråd är i duschen i gröna badrummet.',
+    '190': 'Fantastiskt!  Ni har klarat alla gåtorna! Lek, hjälp eller vänta på era kompisar.',
+    '141': 'Snyggt gjort! Nästa ledtråd är vid ugnen.',
+    '90': 'Bra jobbat! Nästa ledtråd är vid blommorna i växthuset.',
+    '36': 'Wow! Nästa ledtråd är vid kaminen.',
+    '51': 'Fantastiskt!  Ni har klarat alla gåtorna! Lek, hjälp eller vänta på era kompisar.',
   };
   // Popup state
   const [popupOpen, setPopupOpen] = useState(false);
