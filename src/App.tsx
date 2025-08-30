@@ -41,7 +41,7 @@ function App() {
   const [popupOpen, setPopupOpen] = useState(false);
   const [popupMessage, setPopupMessage] = useState('');
   // Placeholder image URL
-  const imageUrl = "https://mui.com/static/images/cards/contemplative-reptile.jpg";
+  const imageUrl = "/assets/karta.png";
   // 16 fields, each with a couple of names
   const initialValues = Array(16).fill('');
   const [values, setValues] = useState<string[]>(initialValues);
