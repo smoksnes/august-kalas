@@ -18,6 +18,11 @@ function App() {
     '54', '64', '144', '190', 
     '141', '90', '36', '51'
   ];
+  // Double-click handler to set all numbers correct
+  const handleHeaderDoubleClick = () => {
+    setValues([...correctNumbers]);
+  };
+
   // Message for each number
   const numberMessages: Record<string, string> = {
     '79': 'Bra jobbat! Nästa ledtråd är vid Astrids bokhylla.',
@@ -90,6 +95,16 @@ function App() {
       {allCorrect ? (
         <Container maxWidth="md" sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Box sx={{ width: '100%', textAlign: 'center' }}>
+                        <Typography
+              variant="h4"
+              component="h2"
+              gutterBottom
+              align="center"
+              sx={{ fontWeight: 'bold', color: 'white', textAlign: 'center', cursor: 'pointer' }}
+              onDoubleClick={handleHeaderDoubleClick}
+            >
+              Ni klarade alla koderna! Här är kartan till skatten.
+            </Typography>
             <img src={imageUrl} alt="Congratulations" style={{ maxWidth: '100%', borderRadius: 16 }} />
             <Typography variant="h4" sx={{ mt: 2, fontWeight: 'bold', color: 'green' }}>Ni har löst mysteriet! Snyggt jobbat! Ta er till skatten!</Typography>
           </Box>
@@ -97,7 +112,14 @@ function App() {
       ) : (
         <Container maxWidth="lg">
           <Box sx={{ mt: 6 }}>
-            <Typography variant="h2" component="h1" gutterBottom align="center" sx={{ fontWeight: 'bold', color: 'white', textAlign: 'center' }}>
+            <Typography
+              variant="h2"
+              component="h1"
+              gutterBottom
+              align="center"
+              sx={{ fontWeight: 'bold', color: 'white', textAlign: 'center', cursor: 'pointer' }}
+              onDoubleClick={handleHeaderDoubleClick}
+            >
               Ange koderna
             </Typography>
             <Box
@@ -123,7 +145,7 @@ function App() {
                   mx: 'auto'
                 }}>
                   <Typography variant="h6" align="center" sx={{ mb: 2, fontWeight: 'bold', color: 'black' }}>{team}</Typography>
-                  {values.slice(teamIdx * 4, teamIdx * 4 + 4).map((value, idx) => {
+                  {values.slice(teamIdx * 4, teamIdx * 4 + 4).map((value: string, idx: number) => {
                     const globalIdx = teamIdx * 4 + idx;
                     const isCorrect = value === correctNumbers[globalIdx];
                     return (
