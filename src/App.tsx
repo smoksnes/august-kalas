@@ -41,7 +41,7 @@ function App() {
   const [popupOpen, setPopupOpen] = useState(false);
   const [popupMessage, setPopupMessage] = useState('');
   // Placeholder image URL
-  const imageUrl = "/assets/karta.png";
+  const imageUrl = "/karta.png";
   // 16 fields, each with a couple of names
   const initialValues = Array(16).fill('');
   const [values, setValues] = useState<string[]>(initialValues);
