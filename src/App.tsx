@@ -20,7 +20,7 @@ function App() {
   ];
   // Double-click handler to set all numbers correct
   const handleHeaderDoubleClick = () => {
-    setValues([...correctNumbers]);
+    //setValues([...correctNumbers]);
   };
 
   // Message for each number
