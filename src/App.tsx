@@ -25,21 +25,21 @@ function App() {
 
   // Message for each number
   const numberMessages: Record<string, string> = {
-    '79': 'Bra jobbat! Nästa ledtråd är vid Astrids bokhylla.',
-    '155': 'Snyggt gjort! Nästa ledtråd är vid kaffebryggaren.',
-    '114': 'Wow! Nästa ledtråd är vid badkaret.',
+    '79': 'Bra jobbat! Nästa ledtråd är vid Astrids bokhylla. Hoppa dit jämnfota.',
+    '155': 'Snyggt gjort! Nästa ledtråd är vid kaffebryggaren. Kryp dit.',
+    '114': 'Wow! Nästa ledtråd är vid badkaret. Gå dit baklänges.',
     '180': 'Fantastiskt! Ni har klarat alla gåtorna! Lek, hjälp eller vänta på era kompisar.',
-    '107': 'Bra jobbat! Nästa ledtråd är vid skohyllan.',
-    '131': 'Snyggt gjort! Nästa ledtråd är vid torktumlaren.',
-    '204': 'Wow! Nästa ledtråd är vid en stol i växthuset.',
+    '107': 'Bra jobbat! Nästa ledtråd är vid skohyllan. Gå dit baklänges.',
+    '131': 'Snyggt gjort! Nästa ledtråd är vid torktumlaren. Hoppa dit jämnfota.',
+    '204': 'Wow! Nästa ledtråd är vid en stol i växthuset. Kryp dit.',
     '82': 'Fantastiskt!  Ni har klarat alla gåtorna! Lek, hjälp eller vänta på era kompisar.',
-    '54': 'Bra jobbat! Nästa ledtråd är vid tvättmaskinen.',
-    '64': 'Snyggt gjort! Nästa ledtråd är vid pianot.',
-    '144': 'Wow! Nästa ledtråd är i duschen i gröna badrummet.',
+    '54': 'Bra jobbat! Nästa ledtråd är vid tvättmaskinen. Kryp dit.',
+    '64': 'Snyggt gjort! Nästa ledtråd är vid pianot. Hoppa dit jämnfota.',
+    '144': 'Wow! Nästa ledtråd är i duschen i gröna badrummet. Gå dit baklänges.',
     '190': 'Fantastiskt!  Ni har klarat alla gåtorna! Lek, hjälp eller vänta på era kompisar.',
-    '141': 'Snyggt gjort! Nästa ledtråd är vid ugnen.',
-    '90': 'Bra jobbat! Nästa ledtråd är vid blommorna i växthuset.',
-    '36': 'Wow! Nästa ledtråd är vid kaminen.',
+    '141': 'Snyggt gjort! Nästa ledtråd är vid ugnen. Kryp dit.',
+    '90': 'Bra jobbat! Nästa ledtråd är vid blommorna i växthuset. Hoppa dit jämnfota.',
+    '36': 'Wow! Nästa ledtråd är vid kaminen. Gå dit baklänges.',
     '51': 'Fantastiskt!  Ni har klarat alla gåtorna! Lek, hjälp eller vänta på era kompisar.',
   };
   // Popup state
@@ -103,7 +103,7 @@ function App() {
               sx={{ fontWeight: 'bold', color: 'white', textAlign: 'center', cursor: 'pointer' }}
               onDoubleClick={handleHeaderDoubleClick}
             >
-              Ni klarade alla koderna! Här är kartan till skatten.
+              Ni klarade alla koderna! Här är kartan till skatten. Håll varandra i handen och gå tillsammans!
             </Typography>
             <img src={imageUrl} alt="Congratulations" style={{ maxWidth: '100%', borderRadius: 16 }} />
             <Typography variant="h4" sx={{ mt: 2, fontWeight: 'bold', color: 'green' }}>Ni har löst mysteriet! Snyggt jobbat! Ta er till skatten!</Typography>
