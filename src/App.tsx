@@ -46,8 +46,6 @@ function App() {
   // Popup state
   const [popupOpen, setPopupOpen] = useState(false);
   const [popupMessage, setPopupMessage] = useState('');
-  // Placeholder image URL
-  const imageUrl = "/karta.png";
   // Team names
   const teams = ['August | Illidan | Lowe | Ester', 'Maja | Henry | Vidar | Siri', 'Viktoria | Astrid | Svante '];
   const totalSlots = teams.length * QUESTIONS_PER_TEAM;
@@ -115,19 +113,46 @@ function App() {
       )}
       {allCorrect ? (
         <Container maxWidth="md" sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Box sx={{ width: '100%', textAlign: 'center' }}>
+          <Box sx={{
+            width: '100%',
+            maxWidth: 760,
+            p: { xs: 3, sm: 5 },
+            textAlign: 'center',
+            background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(232, 243, 250, 0.72))',
+            border: '1px solid rgba(255, 255, 255, 0.7)',
+            borderRadius: 3,
+            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.2)',
+            backdropFilter: 'blur(6px)',
+          }}>
                         <Typography
               variant="h4"
               component="h2"
               gutterBottom
               align="center"
-              sx={{ fontWeight: 'bold', color: 'white', textAlign: 'center', cursor: 'pointer' }}
+              sx={{
+                fontWeight: 800,
+                color: '#102a43',
+                textAlign: 'center',
+                cursor: 'pointer',
+                lineHeight: 1.2,
+                textShadow: '0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 5px rgba(255, 255, 255, 0.35)',
+              }}
               onDoubleClick={handleHeaderDoubleClick}
             >
-              Ni klarade alla koderna! Här är kartan till skatten. Håll varandra i handen och gå tillsammans!
+              Bra jobbat! Ni är verkligen riktigt bra på båtar!
             </Typography>
-            <img src={imageUrl} alt="Congratulations" style={{ maxWidth: '100%', borderRadius: 16 }} />
-            <Typography variant="h4" sx={{ mt: 2, fontWeight: 'bold', color: 'green' }}>Ni har löst mysteriet! Snyggt jobbat! Ta er till skatten!</Typography>
+            <Typography
+              variant="h4"
+              sx={{
+                mt: 2,
+                fontWeight: 800,
+                color: '#102a43',
+                lineHeight: 1.2,
+                textShadow: '0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 5px rgba(255, 255, 255, 0.35)',
+              }}
+            >
+              Skatten finns i ett litet utrymme där det kan bli väldigt varmt... Kan ni gissa var?
+            </Typography>
           </Box>
         </Container>
       ) : (
