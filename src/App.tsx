@@ -25,22 +25,22 @@ function App() {
 
   // Message for each number
   const numberMessages: Record<string, string> = {
-    '79': 'Bra jobbat! Nästa ledtråd är vid Astrids bokhylla. Hoppa dit jämnfota.',
-    '155': 'Snyggt gjort! Nästa ledtråd är vid kaffebryggaren. Kryp dit.',
-    '114': 'Wow! Nästa ledtråd är vid badkaret. Gå dit baklänges.',
-    '180': 'Fantastiskt! Ni har klarat alla gåtorna! Lek, hjälp eller vänta på era kompisar.',
-    '107': 'Bra jobbat! Nästa ledtråd är vid skohyllan. Gå dit baklänges.',
-    '131': 'Snyggt gjort! Nästa ledtråd är vid torktumlaren. Hoppa dit jämnfota.',
-    '204': 'Wow! Nästa ledtråd är vid en stol i växthuset. Kryp dit.',
-    '82': 'Fantastiskt!  Ni har klarat alla gåtorna! Lek, hjälp eller vänta på era kompisar.',
-    '54': 'Bra jobbat! Nästa ledtråd är vid tvättmaskinen. Kryp dit.',
-    '64': 'Snyggt gjort! Nästa ledtråd är vid pianot. Hoppa dit jämnfota.',
-    '144': 'Wow! Nästa ledtråd är i duschen i gröna badrummet. Gå dit baklänges.',
-    '190': 'Fantastiskt!  Ni har klarat alla gåtorna! Lek, hjälp eller vänta på era kompisar.',
-    '141': 'Snyggt gjort! Nästa ledtråd är vid ugnen. Kryp dit.',
-    '90': 'Bra jobbat! Nästa ledtråd är vid blommorna i växthuset. Hoppa dit jämnfota.',
-    '36': 'Wow! Nästa ledtråd är vid kaminen. Gå dit baklänges.',
-    '51': 'Fantastiskt!  Ni har klarat alla gåtorna! Lek, hjälp eller vänta på era kompisar.',
+    '1912': 'Bra jobbat! Nästa ledtråd är vid Astrids bokhylla. Hoppa dit jämnfota.',
+    '458': 'Snyggt gjort! Nästa ledtråd är vid kaffebryggaren. Kryp dit.',
+    '6': 'Wow! Nästa ledtråd är vid badkaret. Gå dit baklänges.',
+    '20': 'Fantastiskt! Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
+    '8': 'Bra jobbat! Nästa ledtråd är vid skohyllan. Gå dit baklänges.',
+    '30': 'Snyggt gjort! Nästa ledtråd är vid torktumlaren. Hoppa dit jämnfota.',
+    '5': 'Wow! Nästa ledtråd är vid en stol i växthuset. Kryp dit.',
+    '4': 'Fantastiskt!  Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
+    '2': 'Bra jobbat! Nästa ledtråd är vid tvättmaskinen. Kryp dit.',
+    '7': 'Snyggt gjort! Nästa ledtråd är vid pianot. Hoppa dit jämnfota.',
+    '9': 'Wow! Nästa ledtråd är i duschen i gröna badrummet. Gå dit baklänges.',
+    '600': 'Fantastiskt!  Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
+    '8000': 'Snyggt gjort! Nästa ledtråd är vid ugnen. Kryp dit.',
+    '10': 'Bra jobbat! Nästa ledtråd är vid blommorna i växthuset. Hoppa dit jämnfota.',
+    '40': 'Wow! Nästa ledtråd är vid kaminen. Gå dit baklänges.',
+    '3': 'Fantastiskt!  Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
   };
   // Popup state
   const [popupOpen, setPopupOpen] = useState(false);
@@ -53,7 +53,7 @@ function App() {
   // State to track if all codes are correct
   const allCorrect = values.every((v, i) => v === correctNumbers[i]);
   // Team names
-  const teams = ['August | Illidan', 'Lowe | Henry | Albin', 'Maja | Siri | Selma', 'Viktoria | Ester | Astrid'];
+  const teams = ['August | Illidan | Lowe | Ester', 'Maja | Henry | Vidar | Siri', 'Viktoria | Astrid | Svante '];
   // Handle digit-only input and show popup if valid
   const handleChange = (idx: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/\D/g, '');
@@ -117,7 +117,18 @@ function App() {
               component="h1"
               gutterBottom
               align="center"
-              sx={{ fontWeight: 'bold', color: 'white', textAlign: 'center', cursor: 'pointer' }}
+              sx={{
+                fontWeight: 800,
+                color: '#f7fbff',
+                textAlign: 'center',
+                cursor: 'pointer',
+                letterSpacing: '0.04em',
+                textTransform: 'uppercase',
+                textShadow: '0 1px 0 rgba(15, 42, 58, 0.5), 0 0 16px rgba(146, 187, 217, 0.38)',
+                mb: 4,
+                filter: 'none',
+                WebkitTextStroke: '0.5px rgba(24, 52, 74, 0.25)'
+              }}
               onDoubleClick={handleHeaderDoubleClick}
             >
               Ange koderna
@@ -128,7 +139,7 @@ function App() {
                 gridTemplateColumns: {
                   xs: '1fr',
                   sm: '1fr 1fr',
-                  md: '1fr 1fr 1fr 1fr'
+                  md: '1fr 1fr 1fr'
                 },
                 gap: 4,
                 justifyContent: 'center',
@@ -139,9 +150,10 @@ function App() {
                 <Paper key={team} elevation={3} sx={{
                   p: 2,
                   borderRadius: 2,
-                  width: 250,
-                  background: 'linear-gradient(135deg, #a5d6a7 0%, #e8f5e9 60%, #ffffff 100%)',
-                  boxShadow: '0 4px 20px 0 rgba(0,0,0,0.08)',
+                  width: 290,
+                  background: 'linear-gradient(135deg, rgba(188, 223, 245, 0.95) 0%, rgba(233, 244, 255, 0.9) 42%, rgba(255, 245, 231, 0.88) 100%)',
+                  border: '1px solid rgba(255,255,255,0.5)',
+                  boxShadow: '0 6px 18px rgba(21, 62, 84, 0.12)',
                   mx: 'auto'
                 }}>
                   <Typography variant="h6" align="center" sx={{ mb: 2, fontWeight: 'bold', color: 'black' }}>{team}</Typography>
