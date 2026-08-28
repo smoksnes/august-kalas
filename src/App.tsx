@@ -46,8 +46,12 @@ function App() {
   // Popup state
   const [popupOpen, setPopupOpen] = useState(false);
   const [popupMessage, setPopupMessage] = useState('');
-  // Team names
-  const teams = ['August | Illidan | Lowe | Ester', 'Maja | Henry | Vidar | Siri', 'Viktoria | Astrid | Svante '];
+  // Team names and card gradients
+  const teams = [
+    { name: 'Lag Röd', members: 'August | Illidan | Lowe | Ester', gradient: 'linear-gradient(135deg, rgba(255, 205, 205, 0.95), rgba(255, 235, 235, 0.9))' },
+    { name: 'Lag Blå', members: 'Maja | Henry | Vidar | Siri', gradient: 'linear-gradient(135deg, rgba(190, 220, 255, 0.95), rgba(230, 242, 255, 0.9))' },
+    { name: 'Lag Grön', members: 'Viktoria | Astrid | Svante', gradient: 'linear-gradient(135deg, rgba(195, 235, 205, 0.95), rgba(232, 248, 235, 0.9))' },
+  ];
   const totalSlots = teams.length * QUESTIONS_PER_TEAM;
   const initialValues = Array(totalSlots).fill('');
   const [values, setValues] = useState<string[]>(initialValues);
@@ -193,16 +197,17 @@ function App() {
               }}
             >
               {teams.map((team, teamIdx) => (
-                <Paper key={team} elevation={3} sx={{
+                <Paper key={team.name} elevation={3} sx={{
                   p: 2,
                   borderRadius: 2,
                   width: 290,
-                  background: 'linear-gradient(135deg, rgba(188, 223, 245, 0.95) 0%, rgba(233, 244, 255, 0.9) 42%, rgba(255, 245, 231, 0.88) 100%)',
+                  background: team.gradient,
                   border: '1px solid rgba(255,255,255,0.5)',
                   boxShadow: '0 6px 18px rgba(21, 62, 84, 0.12)',
                   mx: 'auto'
                 }}>
-                  <Typography variant="h6" align="center" sx={{ mb: 2, fontWeight: 'bold', color: 'black' }}>{team}</Typography>
+                  <Typography variant="h6" align="center" sx={{ mb: 0.5, fontWeight: 'bold', color: 'black' }}>{team.name}</Typography>
+                  <Typography variant="body2" align="center" sx={{ mb: 2, color: 'black' }}>{team.members}</Typography>
                   {values.slice(teamIdx * QUESTIONS_PER_TEAM, teamIdx * QUESTIONS_PER_TEAM + QUESTIONS_PER_TEAM).map((value: string, idx: number) => {
                     const globalIdx = teamIdx * QUESTIONS_PER_TEAM + idx;
                     const isCorrect = value === correctNumbers[globalIdx];
@@ -229,7 +234,7 @@ function App() {
                             inputMode="numeric"
                             pattern="\\d*"
                             maxLength={8}
-                            aria-label={`Digits for ${team}`}
+                            aria-label={`Digits for ${team.name}`}
                           />
                         </Box>
                         <Box sx={{ ml: 2, minWidth: 32, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
