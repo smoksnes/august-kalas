@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import Paper from '@mui/material/Paper';
 import Container from '@mui/material/Container';
@@ -55,16 +55,36 @@ function App() {
   const [values, setValues] = useState<string[]>(initialValues);
   // State to track if all codes are correct
   const allCorrect = values.every((v, i) => v === correctNumbers[i]);
+
+  useEffect(() => {
+    if (!popupOpen) {
+      return;
+    }
+
+    const handlePopupKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Enter') {
+        setPopupOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handlePopupKeyDown);
+    return () => window.removeEventListener('keydown', handlePopupKeyDown);
+  }, [popupOpen]);
+
   // Handle digit-only input and show popup if valid
   const handleChange = (idx: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/\D/g, '');
     setValues(values => {
-      // If valid and matches correctNumbers, show popup
+      const nextValues = values.map((v, i) => i === idx ? val : v);
+      const completesGame = nextValues.every((value, i) => value === correctNumbers[i]);
+
       if (val === correctNumbers[idx] && val !== values[idx]) {
-        setPopupMessage(numberMessages[val] || '');
-        setPopupOpen(true);
+        if (!completesGame) {
+          setPopupMessage(numberMessages[val] || '');
+          setPopupOpen(true);
+        }
       }
-      return values.map((v, i) => i === idx ? val : v);
+      return nextValues;
     });
   };
 
