@@ -10,13 +10,13 @@ import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
 
 function App() {
-  // ...existing code...
+  const QUESTIONS_PER_TEAM = 5;
+
   // The correct number for each input
   const correctNumbers = [
-    '79', '155', '114', '180', 
-    '107', '131', '204', '82',
-    '54', '64', '144', '190', 
-    '141', '90', '36', '51'
+    '1912', '458', '6', '20', '8',
+    '30', '5', '4', '2', '7',
+    '9', '600', '8000', '10', '40'
   ];
   // Double-click handler to set all numbers correct
   const handleHeaderDoubleClick = () => {
@@ -28,32 +28,31 @@ function App() {
     '1912': 'Bra jobbat! Nästa ledtråd är vid Astrids bokhylla. Hoppa dit jämnfota.',
     '458': 'Snyggt gjort! Nästa ledtråd är vid kaffebryggaren. Kryp dit.',
     '6': 'Wow! Nästa ledtråd är vid badkaret. Gå dit baklänges.',
-    '20': 'Fantastiskt! Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
     '8': 'Bra jobbat! Nästa ledtråd är vid skohyllan. Gå dit baklänges.',
+    '20': 'Fantastiskt! Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
     '30': 'Snyggt gjort! Nästa ledtråd är vid torktumlaren. Hoppa dit jämnfota.',
     '5': 'Wow! Nästa ledtråd är vid en stol i växthuset. Kryp dit.',
-    '4': 'Fantastiskt!  Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
     '2': 'Bra jobbat! Nästa ledtråd är vid tvättmaskinen. Kryp dit.',
     '7': 'Snyggt gjort! Nästa ledtråd är vid pianot. Hoppa dit jämnfota.',
+    '4': 'Fantastiskt!  Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
     '9': 'Wow! Nästa ledtråd är i duschen i gröna badrummet. Gå dit baklänges.',
-    '600': 'Fantastiskt!  Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
     '8000': 'Snyggt gjort! Nästa ledtråd är vid ugnen. Kryp dit.',
     '10': 'Bra jobbat! Nästa ledtråd är vid blommorna i växthuset. Hoppa dit jämnfota.',
     '40': 'Wow! Nästa ledtråd är vid kaminen. Gå dit baklänges.',
-    '3': 'Fantastiskt!  Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
+    '600': 'Fantastiskt!  Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
   };
   // Popup state
   const [popupOpen, setPopupOpen] = useState(false);
   const [popupMessage, setPopupMessage] = useState('');
   // Placeholder image URL
   const imageUrl = "/karta.png";
-  // 16 fields, each with a couple of names
-  const initialValues = Array(16).fill('');
+  // Team names
+  const teams = ['August | Illidan | Lowe | Ester', 'Maja | Henry | Vidar | Siri', 'Viktoria | Astrid | Svante '];
+  const totalSlots = teams.length * QUESTIONS_PER_TEAM;
+  const initialValues = Array(totalSlots).fill('');
   const [values, setValues] = useState<string[]>(initialValues);
   // State to track if all codes are correct
   const allCorrect = values.every((v, i) => v === correctNumbers[i]);
-  // Team names
-  const teams = ['August | Illidan | Lowe | Ester', 'Maja | Henry | Vidar | Siri', 'Viktoria | Astrid | Svante '];
   // Handle digit-only input and show popup if valid
   const handleChange = (idx: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/\D/g, '');
@@ -157,8 +156,8 @@ function App() {
                   mx: 'auto'
                 }}>
                   <Typography variant="h6" align="center" sx={{ mb: 2, fontWeight: 'bold', color: 'black' }}>{team}</Typography>
-                  {values.slice(teamIdx * 4, teamIdx * 4 + 4).map((value: string, idx: number) => {
-                    const globalIdx = teamIdx * 4 + idx;
+                  {values.slice(teamIdx * QUESTIONS_PER_TEAM, teamIdx * QUESTIONS_PER_TEAM + QUESTIONS_PER_TEAM).map((value: string, idx: number) => {
+                    const globalIdx = teamIdx * QUESTIONS_PER_TEAM + idx;
                     const isCorrect = value === correctNumbers[globalIdx];
                     return (
                       <Box key={globalIdx} sx={{ display: 'flex', alignItems: 'center', mb: 2, justifyContent: 'center' }}>
