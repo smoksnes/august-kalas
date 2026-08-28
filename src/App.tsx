@@ -12,34 +12,36 @@ import '@fontsource/roboto/700.css';
 function App() {
   const QUESTIONS_PER_TEAM = 5;
 
-  // The correct number for each input
+  // Keep the clue sequence explicit so integer-like keys do not get re-ordered by JS
   const correctNumbers = [
     '1912', '458', '6', '20', '8',
     '30', '5', '4', '2', '7',
     '9', '600', '8000', '10', '40'
   ];
-  // Double-click handler to set all numbers correct
-  const handleHeaderDoubleClick = () => {
-    //setValues([...correctNumbers]);
-  };
 
-  // Message for each number
+  // Message for each number in the same order as correctNumbers
   const numberMessages: Record<string, string> = {
     '1912': 'Bra jobbat! Nästa ledtråd är vid Astrids bokhylla. Hoppa dit jämnfota.',
     '458': 'Snyggt gjort! Nästa ledtråd är vid kaffebryggaren. Kryp dit.',
     '6': 'Wow! Nästa ledtråd är vid badkaret. Gå dit baklänges.',
-    '8': 'Bra jobbat! Nästa ledtråd är vid skohyllan. Gå dit baklänges.',
-    '20': 'Fantastiskt! Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
+    '20': 'Bra jobbat! Nästa ledtråd är vid skohyllan. Gå dit baklänges.',
+    '8': 'Fantastiskt! Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
+
     '30': 'Snyggt gjort! Nästa ledtråd är vid torktumlaren. Hoppa dit jämnfota.',
     '5': 'Wow! Nästa ledtråd är vid en stol i växthuset. Kryp dit.',
-    '2': 'Bra jobbat! Nästa ledtråd är vid tvättmaskinen. Kryp dit.',
-    '7': 'Snyggt gjort! Nästa ledtråd är vid pianot. Hoppa dit jämnfota.',
-    '4': 'Fantastiskt!  Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
+    '4': 'Bra jobbat! Nästa ledtråd är vid tvättmaskinen. Kryp dit.',
+    '2': 'Snyggt gjort! Nästa ledtråd är vid pianot. Hoppa dit jämnfota.',
+    '7': 'Fantastiskt!  Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
+
     '9': 'Wow! Nästa ledtråd är i duschen i gröna badrummet. Gå dit baklänges.',
-    '8000': 'Snyggt gjort! Nästa ledtråd är vid ugnen. Kryp dit.',
-    '10': 'Bra jobbat! Nästa ledtråd är vid blommorna i växthuset. Hoppa dit jämnfota.',
-    '40': 'Wow! Nästa ledtråd är vid kaminen. Gå dit baklänges.',
-    '600': 'Fantastiskt!  Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
+    '600': 'Snyggt gjort! Nästa ledtråd är vid ugnen. Kryp dit.',
+    '8000': 'Bra jobbat! Nästa ledtråd är vid blommorna i växthuset. Hoppa dit jämnfota.',
+    '10': 'Wow! Nästa ledtråd är vid kaminen. Gå dit baklänges.',
+    '40': 'Fantastiskt!  Ni har klarat alla frågorna! Lek, hjälp eller vänta på era kompisar.',
+  };
+  // Double-click handler to set all numbers correct
+  const handleHeaderDoubleClick = () => {
+    //setValues([...correctNumbers]);
   };
   // Popup state
   const [popupOpen, setPopupOpen] = useState(false);
