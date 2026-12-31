@@ -1,42 +1,138 @@
-#root {
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+.panel {
   width: 100%;
+  max-width: 600px;
+  padding: 28px 24px 16px;
+  text-align: center;
+  background: #fffaf0;
+  border-top: 12px solid #e8b923;
+  border-radius: 16px;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.panel h1 {
+  margin: 12px 0;
+  font-size: clamp(1.9rem, 8vw, 2.8rem);
+  line-height: 1.15;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.panel h2 {
+  margin: 24px 0 12px;
+  font-size: 1.3rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.lead,
+.mission-text {
+  margin: 0 0 24px;
+  font-size: 1.35rem;
 }
 
-.card {
-  padding: 2em;
+.clock {
+  display: block;
+  width: 130px;
+  margin: 8px auto;
 }
 
-.read-the-docs {
-  color: #888;
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.team-button {
+  min-height: 80px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: 0;
+  border-radius: 12px;
+}
+
+.team-badge {
+  display: inline-block;
+  padding: 4px 16px;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.code-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.code-row input {
+  width: 120px;
+  padding: 10px;
+  font: inherit;
+  font-size: 1.6rem;
+  text-align: center;
+  color: #14213d;
+  background: #fff;
+  border: 2px solid #14213d;
+  border-radius: 10px;
+}
+
+.submit-button {
+  padding: 10px 24px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  background: #14213d;
+  border: 0;
+  border-radius: 10px;
+}
+
+.submit-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.success {
+  margin: 12px 0 0;
+  font-weight: 700;
+  color: #1b5e20;
+}
+
+.error {
+  min-height: 1.5em;
+  margin: 8px 0;
+  font-weight: 700;
+  color: #b71c1c;
+}
+
+.link-button {
+  margin-top: 16px;
+  padding: 10px;
+  color: #4a5370;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+}
+
+.clues {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.options {
+  display: grid;
+  gap: 16px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 1.15rem;
+}
+
+.options strong {
+  display: block;
+  font-size: 1.3rem;
+}
+
+.final-code {
+  margin: 0 0 24px;
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.1;
 }
